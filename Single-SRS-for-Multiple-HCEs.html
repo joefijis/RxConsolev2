@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Requirements to Utilize a Single SRS Server for Multiple HCE’s · RxConsole User Guide</title>
+    <title>Requirements to Utilize a Single SRS Server for Multiple HCEs · RxConsole User Guide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -850,6 +850,44 @@ pre code { background: none; border: none; padding: 0; }
             color: #bbb;
             text-decoration: none;
         }
+    
+            /* ---- 4.0 additions ---- */
+            ol.steps-list > li.no-num { counter-increment: none; }
+            ol.steps-list > li.no-num::before { display: none; }
+            ol.steps-list > li.group-step { counter-increment: none; }
+            ol.steps-list > li.group-step::before { display: none; }
+            ol.steps-list.inner-steps { margin: 0; padding: 0; }
+            ol.steps-list.inner-steps > li { background: transparent; border-left: none; padding: 8px 0; margin-bottom: 0; border-radius: 0; }
+            ol.steps-list.inner-steps > li:first-child { padding-top: 0; }
+            ol.steps-list.inner-steps > li:last-child { padding-bottom: 0; }
+            ol.steps-list .step-content ol:not(.steps-list), ol.steps-list .step-content ul { margin: 6px 0; padding-left: 22px; }
+            ol.steps-list .step-content ol:not(.steps-list) > li, ol.steps-list .step-content ul > li { display: list-item; background: none; border: none; padding: 0; margin-bottom: 4px; }
+            ol.steps-list .step-content ol:not(.steps-list) > li::before { display: none; }
+            p.figure { margin: 16px 0; }
+            p.check-item { margin: 6px 0 6px 4px; }
+            .table-wrap { overflow-x: auto; margin: 16px 0; }
+            .table-wrap table { margin: 0; }
+            /* larger step screenshots: stack multiple images instead of 80px thumbnails */
+            ol.steps-list .step-image { max-width: 380px; }
+            ol.steps-list .step-image img { max-height: 360px; }
+            ol.steps-list .step-image:has(img + img) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 10px; max-width: 380px; }
+            ol.steps-list .step-image:has(img + img) img { width: auto; height: auto; max-width: 100%; max-height: 300px; margin-top: 0; }
+            ol.steps-list > li.group-step .step-image { max-width: 380px; }
+            #main-content img { cursor: zoom-in; }
+            @media (max-width: 720px) { ol.steps-list .step-image, ol.steps-list .step-image:has(img + img) { max-width: 100%; } }
+    
+        /* ---- guide switcher ---- */
+        .guide-switch { position: relative; }
+        .guide-switch-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+        .guide-switch-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+        .guide-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 300px; background: var(--bg-elevated); border: 1px solid var(--border-default); border-radius: 8px; box-shadow: var(--shadow-lg); padding: 6px; z-index: 300; }
+        .guide-switch.open .guide-menu { display: block; }
+        .guide-menu a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--text-primary); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+        .guide-menu a span { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+        .guide-menu a:hover { background: var(--hover-bg); }
+        .guide-menu a.current { background: var(--active-bg); color: var(--primary); font-weight: 600; }
+        @media (max-width: 768px) { .guide-switch-btn .gs-label { display: none; } }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -866,10 +904,12 @@ pre code { background: none; border: none; padding: 0; }
         <img src="RxCheck Logo.PNG" alt="RxCheck Logo" style="max-height: 40px; width: auto; margin-left: 20px; margin-right: 15px; display: block;">
 <div class="header-title">
             <h1>RxConsole User Guide</h1>
-            <span class="subtitle">Version 3.2 · State PDMP Administrator</span>
+            <span class="subtitle">Version 4.0 · State PDMP Administrator</span>
         </div>
     </div>
     <div class="header-right">
+        <div class="guide-switch" id="guide-switch"><button type="button" class="guide-switch-btn" aria-haspopup="true" aria-expanded="false" title="Switch guide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span class="gs-label">Guides</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="guide-menu" role="menu"><a href="Introduction.html" class="current">RxConsole User Guide<span>Managing your state in RxConsole</span></a><a href="srs-pdmp/index.html">SRS Installation Guide for PDMPs<span>Installing and setting up the SRS for a state PDMP</span></a><a href="srs-hce/index.html">SRS Installation Guide for HCEs<span>Installing and setting up the SRS for a healthcare entity</span></a></div></div>
+        
         <a href="https://www.pdmpassist.org/ContactUs" target="_blank" rel="noopener" class="contact-btn" title="Contact Us">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -895,30 +935,26 @@ pre code { background: none; border: none; padding: 0; }
             <div id="search-results"></div>
         </div>
 
-        <div id="nav-content">
-            <div class="folder" onclick="toggleFolder(this)">
+        <div id="nav-content">            <div class="folder" onclick="toggleFolder(this)">
                 <span class="folder-num">1</span><span class="folder-text">Introduction</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
                 <li><a href="Introduction.html"><span class="sub-num">1.0</span><span>Introduction</span></a></li>
-                <li><a href="Purpose-of-the-User-Guide.html"><span class="sub-num">1.1</span><span>Purpose of the User Guide</span></a></li>
-                <li><a href="Who-is-the-User-Guide-Intended-For.html"><span class="sub-num">1.2</span><span>Who is the User Guide Intended For?</span></a></li>
+                <li><a href="Purpose-of-the-User-Guide.html"><span class="sub-num">1.1</span><span>Purpose of the Administrator Guide</span></a></li>
+                <li><a href="Who-is-the-User-Guide-Intended-For.html"><span class="sub-num">1.2</span><span>Who is this Guide Intended For?</span></a></li>
                 <li><a href="Access-Registration-and-Authorization.html"><span class="sub-num">1.3</span><span>Access, Registration, and Authorization</span></a></li>
             </ul>
-
             <a class="folder-link" href="History-and-Overview.html"><span class="folder-num">2</span><span class="folder-text">History and Overview</span></a>
-
             <div class="folder" onclick="toggleFolder(this)">
                 <span class="folder-num">3</span><span class="folder-text">Functionality</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
                 <li><a href="Functionality.html"><span class="sub-num">3.0</span><span>Functionality of the RxConsole</span></a></li>
-                <li><a href="RxConsole-Home-Page.html"><span class="sub-num">3.1</span><span>RxConsole Home Page</span></a></li>
+                <li><a href="Sections-of-the-RxConsole.html"><span class="sub-num">3.1</span><span>Sections of the RxConsole</span></a></li>
                 <li><a href="User-Roles-and-Privileges.html"><span class="sub-num">3.2</span><span>User Roles and Privileges</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
                 <span class="folder-num">4</span><span class="folder-text">Getting Started</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
@@ -930,213 +966,191 @@ pre code { background: none; border: none; padding: 0; }
                 <li><a href="Sign-in-to-the-RxConsole.html"><span class="sub-num">4.3</span><span>Sign in to the RxConsole</span></a></li>
                 <li><a href="Reset-Mobile-Authenticator-App.html"><span class="sub-num">4.4</span><span>Reset Mobile Authenticator</span></a></li>
                 <li><a href="Retrieve-a-Forgotten-Password.html"><span class="sub-num">4.5</span><span>Retrieve a Forgotten Password</span></a></li>
-                <li><a href="Account-Timeout-and-Lockout.html"><span class="sub-num">4.6</span><span>Account Timeout and Lockout</span></a></li>
-                <li><a href="Reset-Password.html"><span class="sub-num">4.7</span><span>Reset Password</span></a></li>
+                <li><a href="Account-Timeout-and-Lockout.html"><span class="sub-num">4.6</span><span>Account Lockout</span></a></li>
+                <li><a href="Reset-Password.html"><span class="sub-num">4.7</span><span>Change Your Password</span></a></li>
+                <li><a href="Update-User-Account-Preferences.html"><span class="sub-num">4.8</span><span>Update User Account Preferences</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">5</span><span class="folder-text">RxCheck Dashboard</span>
+                <span class="folder-num">5</span><span class="folder-text">RxConsole Home Page</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="RxCheck-Dashboard.html"><span class="sub-num">5.0</span><span>Dashboard Overview</span></a></li>
-                <li><a href="Apply-Dashboard-Filters.html"><span class="sub-num">5.1</span><span>Apply Dashboard Filters</span></a></li>
-                <li><a href="View-Incoming-and-Outgoing-Requests.html"><span class="sub-num">5.2</span><span>View Incoming &amp; Outgoing Requests</span></a></li>
-                <li><a href="Graphical-Analysis.html"><span class="sub-num">5.3</span><span>Graphical Analysis</span></a></li>
+                <li><a href="RxConsole-Home-Page.html"><span class="sub-num">5.0</span><span>Home Page Overview</span></a></li>
+                <li><a href="Home-Page-Explained.html"><span class="sub-num">5.1</span><span>Home Page Explained</span></a></li>
+                <li><a href="Home-Page-Notifications.html"><span class="sub-num">5.2</span><span>Notifications</span></a></li>
+                <li><a href="Quick-Actions.html"><span class="sub-num">5.3</span><span>Quick Actions</span></a></li>
+                <li><a href="Quick-Statistics.html"><span class="sub-num">5.4</span><span>Quick Statistics</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">6</span><span class="folder-text">Analytical Insights</span>
+                <span class="folder-num">6</span><span class="folder-text">RxCheck Dashboard</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Analytical-Insights.html"><span class="sub-num">6.0</span><span>Analytical Insights Overview</span></a></li>
-                <li><a href="View-Patient-and-Provider-Data.html"><span class="sub-num">6.1</span><span>View Patient &amp; Provider Data</span></a></li>
+                <li><a href="RxCheck-Dashboard.html"><span class="sub-num">6.0</span><span>Dashboard Overview</span></a></li>
+                <li><a href="Abbreviated-Summary-Metrics.html"><span class="sub-num">6.1</span><span>Abbreviated Summary Metrics</span></a></li>
+                <li><a href="Apply-Dashboard-Filters.html"><span class="sub-num">6.2</span><span>Apply Dashboard Filters</span></a></li>
+                <li><a href="Export-Your-Dashboard.html"><span class="sub-num">6.3</span><span>Export Your Dashboard</span></a></li>
+                <li><a href="Graphical-Analysis.html"><span class="sub-num">6.4</span><span>Graphical Analysis</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">7</span><span class="folder-text">SRS Configuration</span>
+                <span class="folder-num">7</span><span class="folder-text">Analytical Insights</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="SRS-Configuration.html"><span class="sub-num">7.0</span><span>SRS Configuration Overview</span></a></li>
-                <li><a href="Site-Unique-Identifier.html"><span class="sub-num">7.1</span><span>Site Unique Identifier</span></a></li>
-                <li><a href="SRS-Outbound-Sender-Endpoint.html"><span class="sub-num">7.2</span><span>SRS Outbound Sender Endpoint</span></a></li>
-                <li><a href="RxCheck-Hub-Service-Host-Endpoint.html"><span class="sub-num">7.3</span><span>RxCheck Hub Service Host Endpoint</span></a></li>
-                <li><a href="SRS-Inbound-Sender-Endpoint.html"><span class="sub-num">7.4</span><span>SRS Inbound Sender Endpoint</span></a></li>
-                <li><a href="Site-PDMP-Application-Endpoint.html"><span class="sub-num">7.5</span><span>Site PDMP Application Endpoint</span></a></li>
-                <li><a href="SRS-Certificate.html"><span class="sub-num">7.6</span><span>SRS Certificate</span></a></li>
-                <li><a href="Configure-the-SRS.html"><span class="sub-num">7.7</span><span>Configure the SRS</span></a></li>
-                <li><a href="Configuring-Required-Fields.html"><span class="sub-num">7.8</span><span>Configuring Required Fields</span></a></li>
-                <li><a href="Heartbeat-and-Health-Monitoring.html"><span class="sub-num">7.9</span><span>Heartbeat &amp; Health Monitoring</span></a></li>
-                <li><a href="Current-Site-Monitoring.html" class="lvl-3"><span class="sub-num">7.9.1</span><span>Current Site Monitoring</span></a></li>
-                <li><a href="All-Sites-Monitoring.html" class="lvl-3"><span class="sub-num">7.9.2</span><span>All Sites Monitoring</span></a></li>
-                <li><a href="Heartbeat-Notifications.html"><span class="sub-num">7.10</span><span>Heartbeat Notifications</span></a></li>
+                <li><a href="Analytical-Insights.html"><span class="sub-num">7.0</span><span>Analytical Insights Overview</span></a></li>
+                <li><a href="View-Patient-and-Provider-Data.html"><span class="sub-num">7.1</span><span>View Patient &amp; Provider Data</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">8</span><span class="folder-text">Hub Audit Logs</span>
+                <span class="folder-num">8</span><span class="folder-text">Hub Connection</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Hub-Audit-Logs.html"><span class="sub-num">8.0</span><span>Hub Audit Logs Overview</span></a></li>
-                <li><a href="Read-the-Hub-Audit-Logs.html"><span class="sub-num">8.1</span><span>Read the Audit Logs</span></a></li>
-                <li><a href="Filter-the-Hub-Audit-Logs.html"><span class="sub-num">8.2</span><span>Filter the Audit Logs</span></a></li>
-                <li><a href="Download-the-Hub-Audit-Logs.html"><span class="sub-num">8.3</span><span>Download the Audit Logs</span></a></li>
-                <li><a href="Exporting-Logs-to-sFTP.html"><span class="sub-num">8.4</span><span>Export Logs to sFTP</span></a></li>
-                <li><a href="Using-an-API-for-Logs.html"><span class="sub-num">8.5</span><span>Using an API to Download Logs</span></a></li>
+                <li><a href="Hub-Connection.html"><span class="sub-num">8.0</span><span>Hub Connection Overview</span></a></li>
+                <li><a href="Site-Unique-Identifier.html"><span class="sub-num">8.1</span><span>Site Unique Identifier</span></a></li>
+                <li><a href="SRS-Certificate.html"><span class="sub-num">8.2</span><span>Digital SRS Certificate</span></a></li>
+                <li><a href="SRS-Inbound-Sender-Endpoint.html"><span class="sub-num">8.3</span><span>SRS Inbound Sender Endpoint</span></a></li>
+                <li><a href="Configure-SRS-Inbound-Sender-Endpoint.html" class="lvl-3"><span class="sub-num">8.3.1</span><span>Inbound Endpoint Configuration</span></a></li>
+                <li><a href="SRS-Outbound-Sender-Endpoint.html"><span class="sub-num">8.4</span><span>SRS Outbound Sender Endpoint</span></a></li>
+                <li><a href="Configure-SRS-Outbound-Sender-Endpoint.html" class="lvl-3"><span class="sub-num">8.4.1</span><span>Outbound Endpoint Configuration</span></a></li>
+                <li><a href="Site-PDMP-Application-Endpoint.html"><span class="sub-num">8.5</span><span>Site PDMP Application Endpoint</span></a></li>
+                <li><a href="Configure-PDMP-Application-Endpoint.html" class="lvl-3"><span class="sub-num">8.5.1</span><span>PDMP Application Endpoint</span></a></li>
+                <li><a href="Inbound-Validation.html"><span class="sub-num">8.6</span><span>Inbound Validation</span></a></li>
+                <li><a href="Heartbeat-and-Health-Monitoring.html"><span class="sub-num">8.7</span><span>Heartbeat &amp; Health Monitoring</span></a></li>
+                <li><a href="Current-Site-Monitoring.html" class="lvl-3"><span class="sub-num">8.7.1</span><span>Current Site Monitoring</span></a></li>
+                <li><a href="All-Sites-Monitoring.html" class="lvl-3"><span class="sub-num">8.7.2</span><span>All Sites Monitoring</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">9</span><span class="folder-text">Healthcare Entities</span>
+                <span class="folder-num">9</span><span class="folder-text">Hub Audit Logs</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Healthcare-Entities.html"><span class="sub-num">9.0</span><span>Healthcare Entities Overview</span></a></li>
-                <li><a href="Add-a-New-Healthcare-Entity-Site.html"><span class="sub-num">9.1</span><span>Add a New HCE Site</span></a></li>
-                <li><a href="Breakdown-of-HCE-Site-Details.html"><span class="sub-num">9.2</span><span>Breakdown of HCE Site Details</span></a></li>
-                <li><a href="Site-Details.html" class="lvl-3"><span class="sub-num">9.2.1</span><span>Site Details</span></a></li>
-                <li><a href="Contact-Details.html" class="lvl-3"><span class="sub-num">9.2.2</span><span>Contact Details</span></a></li>
-                <li><a href="Vendor-Details.html" class="lvl-3"><span class="sub-num">9.2.3</span><span>Vendor Details</span></a></li>
-                <li><a href="Manage-Roles.html" class="lvl-3"><span class="sub-num">9.2.4</span><span>Manage Roles</span></a></li>
-                <li><a href="Manage-Facilities.html" class="lvl-3"><span class="sub-num">9.2.5</span><span>Manage Facilities</span></a></li>
-                <li><a href="Add-a-Single-Facility.html" class="lvl-4"><span class="sub-num">9.2.5.1</span><span>Add a Single Facility</span></a></li>
-                <li><a href="Add-Multiple-Facilities.html" class="lvl-4"><span class="sub-num">9.2.5.2</span><span>Add Multiple Facilities</span></a></li>
-                <li><a href="User-Administration.html" class="lvl-3"><span class="sub-num">9.2.6</span><span>User Administration</span></a></li>
-                <li><a href="Open-an-HCE-Record.html"><span class="sub-num">9.3</span><span>Open an HCE Record</span></a></li>
-                <li><a href="Export-HCEs-and-Facilities.html"><span class="sub-num">9.4</span><span>Export HCEs &amp; Facilities</span></a></li>
+                <li><a href="Hub-Audit-Logs.html"><span class="sub-num">9.0</span><span>Hub Audit Logs Overview</span></a></li>
+                <li><a href="Read-the-Hub-Audit-Logs.html"><span class="sub-num">9.1</span><span>Read the Audit Logs</span></a></li>
+                <li><a href="Filter-the-Hub-Audit-Logs.html"><span class="sub-num">9.2</span><span>Filter the Audit Logs</span></a></li>
+                <li><a href="Download-the-Hub-Audit-Logs.html"><span class="sub-num">9.3</span><span>Download the Audit Logs</span></a></li>
+                <li><a href="Exporting-Logs-to-sFTP.html"><span class="sub-num">9.4</span><span>Export Logs to sFTP</span></a></li>
+                <li><a href="Ad-hoc-Exports.html" class="lvl-3"><span class="sub-num">9.4.1</span><span>Ad hoc Exports</span></a></li>
+                <li><a href="Scheduled-Exports.html" class="lvl-3"><span class="sub-num">9.4.2</span><span>Scheduled Exports</span></a></li>
+                <li><a href="Using-an-API-for-Logs.html"><span class="sub-num">9.5</span><span>Using an API to Download Logs</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">10</span><span class="folder-text">Interstate Data-Sharing</span>
+                <span class="folder-num">10</span><span class="folder-text">Entity Onboarding</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Interstate-Data-Sharing.html"><span class="sub-num">10.0</span><span>Interstate Data-Sharing Overview</span></a></li>
-                <li><a href="Select-States-for-Data-Sharing.html"><span class="sub-num">10.1</span><span>Select States for Data-Sharing</span></a></li>
-                <li><a href="Deselect-States-for-Data-Sharing.html"><span class="sub-num">10.2</span><span>Deselect States for Data-Sharing</span></a></li>
-                <li><a href="MOU-Worksheets.html"><span class="sub-num">10.3</span><span>MOU Worksheets</span></a></li>
-                <li><a href="Populate-and-Submit-MOU.html" class="lvl-3"><span class="sub-num">10.3.1</span><span>Populate and Submit MOU</span></a></li>
-                <li><a href="Review-and-Respond-to-MOU.html" class="lvl-3"><span class="sub-num">10.3.2</span><span>Review and Respond to MOU</span></a></li>
+                <li><a href="Entity-Onboarding.html"><span class="sub-num">10.0</span><span>Entity Onboarding Overview</span></a></li>
+                <li><a href="Add-a-New-Healthcare-Entity-Site.html"><span class="sub-num">10.1</span><span>Add a New HCE Site</span></a></li>
+                <li><a href="Breakdown-of-HCE-Site-Details.html"><span class="sub-num">10.2</span><span>Breakdown of HCE Site Details</span></a></li>
+                <li><a href="Site-Details.html" class="lvl-3"><span class="sub-num">10.2.1</span><span>Site &amp; Organization Details</span></a></li>
+                <li><a href="Contact-Details.html" class="lvl-3"><span class="sub-num">10.2.2</span><span>Contact Information</span></a></li>
+                <li><a href="Integration-Configuration.html" class="lvl-3"><span class="sub-num">10.2.3</span><span>Integration Configuration</span></a></li>
+                <li><a href="Capabilities-and-Access-Control.html" class="lvl-3"><span class="sub-num">10.2.4</span><span>Capabilities and Access Control</span></a></li>
+                <li><a href="Manage-Facilities.html" class="lvl-3"><span class="sub-num">10.2.5</span><span>Manage Facilities</span></a></li>
+                <li><a href="Add-a-Single-Facility.html" class="lvl-4"><span class="sub-num">10.2.5.1</span><span>Add a Single Facility</span></a></li>
+                <li><a href="Add-Multiple-Facilities.html" class="lvl-4"><span class="sub-num">10.2.5.2</span><span>Add Multiple Facilities</span></a></li>
+                <li><a href="Manage-Users.html" class="lvl-3"><span class="sub-num">10.2.6</span><span>Manage Users</span></a></li>
+                <li><a href="Open-an-HCE-Record.html"><span class="sub-num">10.3</span><span>Open an HCE Record</span></a></li>
+                <li><a href="Export-HCEs-and-Facilities.html"><span class="sub-num">10.4</span><span>Export HCEs &amp; Facilities</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">11</span><span class="folder-text">Interstate Role Management</span>
+                <span class="folder-num">11</span><span class="folder-text">Data Sharing</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Interstate-Role-Management.html"><span class="sub-num">11.0</span><span>Role Management Overview</span></a></li>
-                <li><a href="Select-Roles-for-Data-Sharing.html"><span class="sub-num">11.1</span><span>Select Roles for Data-Sharing</span></a></li>
-                <li><a href="Deselect-Roles-for-Data-Sharing.html"><span class="sub-num">11.2</span><span>Deselect Roles for Data-Sharing</span></a></li>
+                <li><a href="Data-Sharing.html"><span class="sub-num">11.0</span><span>Data Sharing Overview</span></a></li>
+                <li><a href="Select-States-for-Data-Sharing.html"><span class="sub-num">11.1</span><span>Enable States for Data-Sharing</span></a></li>
+                <li><a href="Deselect-States-for-Data-Sharing.html"><span class="sub-num">11.2</span><span>Disable States for Data-Sharing</span></a></li>
+                <li><a href="Entity-Approvals.html"><span class="sub-num">11.3</span><span>Entity Approvals</span></a></li>
+                <li><a href="Review-Entity-Approvals.html" class="lvl-3"><span class="sub-num">11.3.1</span><span>Review Interstate HCE Approvals</span></a></li>
+                <li><a href="Data-Requests.html"><span class="sub-num">11.4</span><span>Data Requests</span></a></li>
+                <li><a href="Review-Data-Requests.html" class="lvl-3"><span class="sub-num">11.4.1</span><span>Review Data Requests</span></a></li>
+                <li><a href="MOU-Worksheets.html"><span class="sub-num">11.5</span><span>Agreement Worksheets</span></a></li>
+                <li><a href="Populate-and-Submit-MOU.html" class="lvl-3"><span class="sub-num">11.5.1</span><span>Populate and Submit a Worksheet</span></a></li>
+                <li><a href="Review-and-Respond-to-MOU.html" class="lvl-3"><span class="sub-num">11.5.2</span><span>Review and Respond to a Worksheet</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">12</span><span class="folder-text">Integration Requests</span>
+                <span class="folder-num">12</span><span class="folder-text">Provider Validation</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Integration-Requests.html"><span class="sub-num">12.0</span><span>Integration Requests Overview</span></a></li>
-                <li><a href="Search-for-Integration-Requests.html"><span class="sub-num">12.1</span><span>Search for Integration Requests</span></a></li>
+                <li><a href="Provider-Validation.html"><span class="sub-num">12.0</span><span>Provider Validation Overview</span></a></li>
+                <li><a href="Add-a-New-Datasource-File.html"><span class="sub-num">12.1</span><span>Add a Datasource from File</span></a></li>
+                <li><a href="Add-an-sFTP-Datasource.html"><span class="sub-num">12.2</span><span>Add an sFTP Datasource</span></a></li>
+                <li><a href="View-an-Existing-Datasource.html"><span class="sub-num">12.3</span><span>View an Existing Datasource</span></a></li>
+                <li><a href="Delete-Disable-Enable-Datasource.html"><span class="sub-num">12.4</span><span>Delete, Disable, or Enable a Datasource</span></a></li>
+                <li><a href="Add-a-Datasource-API.html"><span class="sub-num">12.5</span><span>API Configuration</span></a></li>
+                <li><a href="Configure-Provider-Validation.html"><span class="sub-num">12.6</span><span>Configuring Validation</span></a></li>
+                <li><a href="Add-a-New-Validation.html" class="lvl-3"><span class="sub-num">12.6.1</span><span>Configure a New Validation</span></a></li>
+                <li><a href="Modify-Existing-Validation.html" class="lvl-3"><span class="sub-num">12.6.2</span><span>Update an Existing Validation</span></a></li>
+                <li><a href="Delete-a-Validation.html"><span class="sub-num">12.7</span><span>Delete a Validation</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">13</span><span class="folder-text">Approving Interstate Data-Sharing</span>
+                <span class="folder-num">13</span><span class="folder-text">Maintenance Schedule</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Approving-Interstate-Data-Sharing.html"><span class="sub-num">13.0</span><span>Approving Data-Sharing for HCEs</span></a></li>
-                <li><a href="Approve-or-Revoke-Requests.html"><span class="sub-num">13.1</span><span>Approve or Revoke Requests</span></a></li>
+                <li><a href="PDMP-Maintenance-Schedule.html"><span class="sub-num">13.0</span><span>Maintenance Schedule Overview</span></a></li>
+                <li><a href="View-Maintenance-Requests.html"><span class="sub-num">13.1</span><span>View Maintenance Requests</span></a></li>
+                <li><a href="Add-Maintenance-Requests.html"><span class="sub-num">13.2</span><span>Add Maintenance Requests</span></a></li>
+                <li><a href="Update-Maintenance-Requests.html"><span class="sub-num">13.3</span><span>Update Maintenance Requests</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">14</span><span class="folder-text">User Management</span>
+                <span class="folder-num">14</span><span class="folder-text">Taxonomy Mapping</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="User-Management.html"><span class="sub-num">14.0</span><span>User Management Overview</span></a></li>
-                <li><a href="Search-and-Update-User-Info.html"><span class="sub-num">14.1</span><span>Search &amp; Update User Info</span></a></li>
-                <li><a href="Adding-Users.html"><span class="sub-num">14.2</span><span>Adding Users</span></a></li>
-                <li><a href="Unlocking-a-User-Account.html"><span class="sub-num">14.3</span><span>Unlocking a User Account</span></a></li>
+                <li><a href="NCPDP-Taxonomy-Code-Mapping.html"><span class="sub-num">14.0</span><span>Taxonomy Mapping Overview</span></a></li>
+                <li><a href="Search-for-an-NCPDP-Code.html"><span class="sub-num">14.1</span><span>Search for an NCPDP Code</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">15</span><span class="folder-text">Provider Validation</span>
+                <span class="folder-num">15</span><span class="folder-text">User Management</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="Provider-Validation.html"><span class="sub-num">15.0</span><span>Provider Validation Overview</span></a></li>
-                <li><a href="View-and-Add-Datasource.html"><span class="sub-num">15.1</span><span>View &amp; Add a Datasource</span></a></li>
-                <li><a href="View-Delete-Search-Datasource.html"><span class="sub-num">15.2</span><span>View, Delete, Search Datasource</span></a></li>
-                <li><a href="Create-a-Datasource-File.html" class="lvl-3"><span class="sub-num">15.2.1</span><span>Create a Datasource File</span></a></li>
-                <li><a href="Add-a-New-Datasource-File.html" class="lvl-3"><span class="sub-num">15.2.2</span><span>Add a New Datasource File</span></a></li>
-                <li><a href="Add-a-Datasource-API.html" class="lvl-3"><span class="sub-num">15.2.3</span><span>Add a Datasource API</span></a></li>
-                <li><a href="Configure-Provider-Validation.html"><span class="sub-num">15.3</span><span>Configure Provider Validation</span></a></li>
-                <li><a href="Modify-Existing-Validation.html" class="lvl-3"><span class="sub-num">15.3.1</span><span>Modify Existing Validation</span></a></li>
-                <li><a href="Add-a-New-Validation.html" class="lvl-3"><span class="sub-num">15.3.2</span><span>Add a New Validation</span></a></li>
+                <li><a href="User-Management.html"><span class="sub-num">15.0</span><span>User Management Overview</span></a></li>
+                <li><a href="Search-and-Update-User-Info.html"><span class="sub-num">15.1</span><span>Search &amp; Update User Info</span></a></li>
+                <li><a href="Adding-Users.html"><span class="sub-num">15.2</span><span>Adding Users</span></a></li>
+                <li><a href="Unlocking-a-User-Account.html"><span class="sub-num">15.3</span><span>Unlocking a User Account</span></a></li>
             </ul>
-
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">16</span><span class="folder-text">PDMP Maintenance Schedule</span>
+                <span class="folder-num">16</span><span class="folder-text">State Connections</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="PDMP-Maintenance-Schedule.html"><span class="sub-num">16.0</span><span>Maintenance Schedule Overview</span></a></li>
-                <li><a href="Create-and-Modify-Maintenance-Event.html"><span class="sub-num">16.1</span><span>Create &amp; Modify Maintenance Event</span></a></li>
+                <li><a href="State-Connections.html"><span class="sub-num">16.0</span><span>State Connections Overview</span></a></li>
+                <li><a href="View-State-Connections.html"><span class="sub-num">16.1</span><span>View State Connections</span></a></li>
             </ul>
-
+            <a class="folder-link" href="System-Notifications.html"><span class="folder-num">17</span><span class="folder-text">System Notifications</span></a>
             <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">17</span><span class="folder-text">NCPDP Taxonomy Code Mapping</span>
+                <span class="folder-num">18</span><span class="folder-text">Vendor Connect</span>
                 <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
             </div>
             <ul class="file-list">
-                <li><a href="NCPDP-Taxonomy-Code-Mapping.html"><span class="sub-num">17.0</span><span>Taxonomy Code Mapping Overview</span></a></li>
-                <li><a href="Search-for-an-NCPDP-Code.html"><span class="sub-num">17.1</span><span>Search for an NCPDP Code</span></a></li>
+                <li><a href="Vendor-Connect.html"><span class="sub-num">18.0</span><span>Vendor Connect Overview</span></a></li>
+                <li><a href="Site-Selection.html"><span class="sub-num">18.1</span><span>Site Selection</span></a></li>
+                <li><a href="Assigning-Sites-to-a-Vendor.html"><span class="sub-num">18.2</span><span>Assigning Sites to a Vendor</span></a></li>
+                <li><a href="Single-SRS-for-Multiple-HCEs.html"><span class="sub-num">18.3</span><span>Single SRS for Multiple HCEs</span></a></li>
+                <li><a href="Vendor-Connect-Requirements.html"><span class="sub-num">18.4</span><span>Vendor Connect Requirements</span></a></li>
+                <li><a href="Vendor-Connect-Checklist.html"><span class="sub-num">18.5</span><span>Vendor Connect Checklist</span></a></li>
             </ul>
-
-            <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">18</span><span class="folder-text">System Information</span>
-                <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
-            </div>
-            <ul class="file-list">
-                <li><a href="System-Information.html"><span class="sub-num">18.0</span><span>System Information Overview</span></a></li>
-                <li><a href="Connected-PDMP-Sites.html"><span class="sub-num">18.1</span><span>Connected PDMP Sites</span></a></li>
-            </ul>
-
-            <a class="folder-link" href="System-Notifications.html"><span class="folder-num">19</span><span class="folder-text">System Notifications</span></a>
-            <a class="folder-link" href="Exit-the-RxConsole.html"><span class="folder-num">20</span><span class="folder-text">Exit the RxConsole</span></a>
-            <a class="folder-link" href="Contact-the-RxCheck-Team.html"><span class="folder-num">21</span><span class="folder-text">Contact the RxCheck Team</span></a>
+            <a class="folder-link" href="Exit-the-RxConsole.html"><span class="folder-num">19</span><span class="folder-text">Exit the RxConsole</span></a>
+            <a class="folder-link" href="Contact-the-RxCheck-Team.html"><span class="folder-num">20</span><span class="folder-text">Contact the RxCheck Team</span></a>
+            <a class="folder-link" href="Abbreviations-and-Definitions.html"><span class="folder-num">21</span><span class="folder-text">Abbreviations and Definitions</span></a>
             <a class="folder-link" href="Version-History-Log.html"><span class="folder-num">22</span><span class="folder-text">Version History Log</span></a>
             <a class="folder-link" href="Appendix.html"><span class="folder-num">23</span><span class="folder-text">Appendix</span></a>
-
-            <div class="folder" onclick="toggleFolder(this)">
-                <span class="folder-num">24</span><span class="folder-text">Vendor Connect</span>
-                <span class="folder-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
-            </div>
-            <ul class="file-list">
-                <li><a href="Vendor-Connect.html"><span class="sub-num">24.0</span><span>Vendor Connect Overview</span></a></li>
-                <li><a href="Site-Selection.html"><span class="sub-num">24.1</span><span>Site Selection</span></a></li>
-                <li><a href="Assigning-Sites-to-a-Vendor.html"><span class="sub-num">24.2</span><span>Assigning Sites to a Vendor</span></a></li>
-                <li><a href="Single-SRS-for-Multiple-HCEs.html"><span class="sub-num">24.3</span><span>Single SRS for Multiple HCE’s</span></a></li>
-                <li><a href="Vendor-Connect-Requirements.html"><span class="sub-num">24.4</span><span>Vendor Connect Requirements</span></a></li>
-                <li><a href="Vendor-Connect-Checklist.html"><span class="sub-num">24.5</span><span>Vendor Connect Checklist</span></a></li>
-            </ul>
         </div>
     </nav>
         <main id="main-content">
-<div class="breadcrumbs"><a href="index.html">Home</a> <span class="crumb-sep">›</span> <a href="Vendor-Connect.html">Vendor Connect</a> <span class="crumb-sep">›</span> <span>Requirements to Utilize a Single SRS Server for Multiple HCE&rsquo;s</span></div>
-<h1>Requirements to Utilize a Single SRS Server for Multiple HCE&rsquo;s</h1>
+<div class="breadcrumbs"><a href="index.html">Home</a> <span class="crumb-sep">›</span> <a href="Vendor-Connect.html">Vendor Connect</a> <span class="crumb-sep">›</span> <span>Requirements to Utilize a Single SRS Server for Multiple HCEs</span></div>
+<h1>Requirements to Utilize a Single SRS Server for Multiple HCEs</h1>
 <p>In the past, RxCheck required each integrated healthcare entity to have its own SRS server. With the Vendor Connect enhancement, a vendor may utilize a single SRS server to connect multiple healthcare entities to RxCheck.</p>
-
-<p>For vendors who wish to utilize a single SRS server for multiple HCE&rsquo;s, several conditions need to be met. This section outlines those requirements and provides a checklist to assist with the implementation of this feature.</p>
-
-<p><img src="images/image317.png" alt="Architecture diagram comparing Normal Connection (one SRS per EHR) and Vendor Connect (single SRS for multiple EHRs)" loading="lazy"></p>
-
-<p>The following subsection details the requirements for utilizing a single SRS server for multiple HCE&rsquo;s.</p>
+<p>For vendors who wish to utilize a single SRS server for multiple HCEs, several conditions need to be met. This section outlines those requirements and provides a checklist to assist with implementation of this feature.</p>
+<p class="figure"><img alt="Screenshot: For vendors who wish to utilize a single SRS server for multiple HCEs, several conditions need to be met." loading="lazy" src="images/image397.png"/></p>
+<p>The following subsection details the requirements for utilizing a single SRS server for multiple HCEs.</p>
 <div class="doc-footer-nav">
   <a class="nav-btn nav-btn-prev" href="Assigning-Sites-to-a-Vendor.html"><span class="nav-btn-arrow">←</span> <span class="nav-btn-content"><span class="nav-btn-label">Previous</span><span class="nav-btn-title">Assigning Sites to a Vendor</span></span></a>
   <a class="nav-btn nav-btn-next" href="Vendor-Connect-Requirements.html"><span class="nav-btn-content"><span class="nav-btn-label">Next</span><span class="nav-btn-title">Vendor Connect Requirements</span></span> <span class="nav-btn-arrow">→</span></a>
 </div>
-
 
         </main>
     </div>
@@ -1220,7 +1234,7 @@ pre code { background: none; border: none; padding: 0; }
 
     document.addEventListener('DOMContentLoaded', () => {
         highlightCurrent();
-        if(!document.querySelector('.file-list a.current')) {
+        if(!document.querySelector('.file-list a.current, a.folder-link.current')) {
              const firstFolder = document.querySelector('.folder');
              if (firstFolder) toggleFolder(firstFolder);
         }
@@ -1422,5 +1436,16 @@ pre code { background: none; border: none; padding: 0; }
     });
 </script>
 
+
+<script>
+    (function () {
+        var sw = document.getElementById('guide-switch');
+        if (!sw) return;
+        var btn = sw.querySelector('.guide-switch-btn');
+        btn.addEventListener('click', function (e) { e.stopPropagation(); sw.classList.toggle('open'); btn.setAttribute('aria-expanded', sw.classList.contains('open')); });
+        document.addEventListener('click', function (e) { if (!sw.contains(e.target)) sw.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sw.classList.remove('open'); });
+    })();
+</script>
 </body>
 </html>
