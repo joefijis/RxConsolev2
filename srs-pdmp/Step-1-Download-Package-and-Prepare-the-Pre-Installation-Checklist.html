@@ -1353,7 +1353,7 @@ export PATH=$JAVA_HOME/bin:$PATH</code></pre>
 <script>
     (function () {
         /* remember whether the sidebar is hidden */
-        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        try { if (localStorage.getItem('sidebar') === 'hidden') document.body.classList.add('sidebar-collapsed'); } catch (e) {}
         var mt = document.getElementById('menu-toggle');
         if (mt) mt.addEventListener('click', function () {
             try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
