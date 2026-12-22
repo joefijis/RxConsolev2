@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1168,9 +1198,7 @@ pre code { background: none; border: none; padding: 0; }
 <li style="counter-set: steps 1"><div class="step-content"><p>Click on the <em>Hub Audit Logs</em> button, located on the left-hand side of the screen.</p></div><div class="step-image"><img alt="Screenshot: Click on the Hub Audit Logs button, located on the left-hand side of the screen." loading="lazy" src="images/image156.png"/></div></li>
 <li style="counter-set: steps 2"><div class="step-content"><p>Select the appropriate <em>Site Selector</em> option:</p><ul><li><strong>All Site-</strong> Lists all incoming and outgoing requests to/from your state.</li><li><strong>Requesting Site-</strong> A state that sent a request to your state.</li><li><strong>Disclosing Site-</strong> A state that received a request from your state.</li></ul>
 <div class="note"><strong><em>Note:</em></strong> This is a required field and is set to <em>All Site</em> by default.</div>
-</div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: Select the appropriate Site Selector option: All Site- Lists all incoming and outgoing requests to/from your state; Requesting Site- A state that sent a request to your state; Disclosing Site- A…" loading="lazy" src="images/image157.png"/></p>
-</div></li>
+</div><div class="step-wide"><img alt="Screenshot: Select the appropriate Site Selector option: All Site- Lists all incoming and outgoing requests to/from your state." loading="lazy" src="images/image157.png"/></div></li>
 <li style="counter-set: steps 3"><div class="step-content"><p>Select the <em>Site Code</em> by clicking the down arrow and then:</p><ol type="a"><li>Scrolling through the dropdown options and checking the box, or</li><li>Typing in the search bar to filter results.</li></ol>
 <div class="note"><strong><em>Note:</em></strong> This filter is only active when <em>Disclosing Site</em> or <em>Requesting Site</em> is selected in the <em>Site Selector</em> in step 2 above. This field is required.</div>
 </div><div class="step-image"><img alt="Screenshot: Select the Site Code by clicking the down arrow and then: Scrolling through the dropdown options and checking the box; Typing in the search bar to filter results." loading="lazy" src="images/image158.png"/></div></li>
@@ -1180,9 +1208,7 @@ pre code { background: none; border: none; padding: 0; }
 <li style="counter-set: steps 5"><div class="step-content"><p>Clicking on the <em>Show Advanced Filters</em> link located below the <em>Site Selector</em> filter will provide additional filtering options.</p></div><div class="step-image"><img alt="Screenshot: Clicking on the Show Advanced Filters link located below the Site Selector filter will provide additional filtering options." loading="lazy" src="images/image160.png"/></div></li>
 <li style="counter-set: steps 6"><div class="step-content"><p>The following additional filter options are available:</p><ol type="a"><li>Message ID</li><li>Request ID</li><li>Requestor</li><li>Roles</li><li>DEA#</li><li>NPI#</li><li>SL#</li><li>Other#</li><li>Status Type</li></ol>
 <p>Enter an appropriate value(s) into your desired filter option field. An explanation of each field is listed in a table following these steps.</p>
-</div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: The following additional filter options are available: Message ID; Request ID; Requestor; Roles; DEA#; NPI#; SL#; Other#; Status Type." loading="lazy" src="images/image161.png"/></p>
-</div></li>
+</div><div class="step-wide"><img alt="Screenshot: The following additional filter options are available: Message ID Request ID Requestor Roles DEA# NPI# SL# Other# Status Type Enter an appropriate value(s)…" loading="lazy" src="images/image161.png"/></div></li>
 <li style="counter-set: steps 7"><div class="step-content"><p>Click on the blue <em>Apply</em> <em>Filters</em> button to apply the selected Hub audit log criteria.</p></div><div class="step-image"><img alt="Screenshot: Click on the blue Apply Filters button to apply the selected Hub audit log criteria." loading="lazy" src="images/image162.png"/></div></li>
 </ol>
 <div class="doc-footer-nav">
@@ -1277,7 +1303,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1488,6 +1514,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1515,7 +1549,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1524,7 +1558,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';

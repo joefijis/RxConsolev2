@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1169,11 +1199,11 @@ pre code { background: none; border: none; padding: 0; }
 <ol class="steps-list">
 <li style="counter-set: steps 1"><div class="step-content"><p>Click on your username on the bottom left-hand corner of the screen.</p></div><div class="step-image"><img alt="Screenshot: Click on your username on the bottom left-hand corner of the screen." loading="lazy" src="images/image40.png"/></div></li>
 <li style="counter-set: steps 2"><div class="step-content"><p>Select the <em>Preferences</em> dropdown option.</p></div><div class="step-image"><img alt="Screenshot: Select the Preferences dropdown option." loading="lazy" src="images/image44.png"/></div></li>
-<li style="counter-set: steps 3"><div class="step-content"><p>The <em>User Preferences</em> popup will appear.<br/><br/>This popup allows the user to review information related to their account in RxCheck.<br/><br/><strong><em>Note:</em></strong> The Account Details tab is selected by default.</p></div><div class="step-image"><img alt="Screenshot: The User Preferences popup will appear." loading="lazy" src="images/image45.png"/></div></li>
+<li style="counter-set: steps 3"><div class="step-content"><p>The <em>User Preferences</em> popup will appear.</p><p>This popup allows the user to review information related to their account in RxCheck.</p><div class="note"><strong><em>Note:</em></strong> The Account Details tab is selected by default.</div></div><div class="step-image"><img alt="Screenshot: The User Preferences popup will appear." loading="lazy" src="images/image45.png"/></div></li>
 <li style="counter-set: steps 4"><div class="step-content"><p>Selecting the <em>Notifications</em> tab allows the user to set up how they would like to receive notifications from the RxCheck Hub related to their SRS.</p></div><div class="step-image"><img alt="Screenshot: Selecting the Notifications tab allows the user to set up how they would like to receive notifications from the RxCheck Hub related to their SRS." loading="lazy" src="images/image46.png"/></div></li>
-<li style="counter-set: steps 5"><div class="step-content"><p>The notifications tab will allow the user to enable and disable SRS notifications from the hub.<br/><br/><strong><em>Note:</em></strong> By default, notifications will be disabled.</p></div><div class="step-image"><img alt="Screenshot: The notifications tab will allow the user to enable and disable SRS notifications from the hub." loading="lazy" src="images/image47.png"/></div></li>
+<li style="counter-set: steps 5"><div class="step-content"><p>The notifications tab will allow the user to enable and disable SRS notifications from the hub.</p><div class="note"><strong><em>Note:</em></strong> By default, notifications will be disabled.</div></div><div class="step-image"><img alt="Screenshot: The notifications tab will allow the user to enable and disable SRS notifications from the hub." loading="lazy" src="images/image47.png"/></div></li>
 <li style="counter-set: steps 6"><div class="step-content"><p>To enable notifications, press the gray toggle button to activate the notifications. The toggle will change to blue when notifications are enabled.</p></div><div class="step-image"><img alt="Screenshot: To enable notifications, press the gray toggle button to activate the notifications. (image 1 of 2)" loading="lazy" src="images/image48.png"/><img alt="Screenshot: To enable notifications, press the gray toggle button to activate the notifications. (image 2 of 2)" loading="lazy" src="images/image49.png"/></div></li>
-<li style="counter-set: steps 7"><div class="step-content"><p>After notifications are enabled, a user will be presented with a list of notification types and a series of checkboxes to select how they would like to receive the notifications.<br/><br/><strong><em>Note:</em></strong> If the user would like to receive SMS notifications, they should ensure that a valid phone number is entered and saved in their account details.<br/><br/><strong><em>Note:</em></strong> A user can select either one or both options if they would like to receive a notification.</p></div><div class="step-image"><img alt="Screenshot: After notifications are enabled, a user will be presented with a list of notification types and a series of checkboxes to select how they would like to receive…" loading="lazy" src="images/image50.png"/></div></li>
+<li style="counter-set: steps 7"><div class="step-content"><p>After notifications are enabled, a user will be presented with a list of notification types and a series of checkboxes to select how they would like to receive the notifications.</p><div class="note"><strong><em>Note:</em></strong> If the user would like to receive SMS notifications, they should ensure that a valid phone number is entered and saved in their account details.</div><div class="note"><strong><em>Note:</em></strong> A user can select either one or both options if they would like to receive a notification.</div></div><div class="step-image"><img alt="Screenshot: After notifications are enabled, a user will be presented with a list of notification types and a series of checkboxes to select how they would like to receive…" loading="lazy" src="images/image50.png"/></div></li>
 <li style="counter-set: steps 8"><div class="step-content"><p>After preferences have been updated, a user should press the blue <em>Save Preferences</em> button to commit the changes.</p></div><div class="step-image"><img alt="Screenshot: After preferences have been updated, a user should press the blue Save Preferences button to commit the changes." loading="lazy" src="images/image51.png"/></div></li>
 <li style="counter-set: steps 9"><div class="step-content"><p>Alternatively, if a user would like to discard any changes, they should press the gray <em>Cancel</em> button.</p></div><div class="step-image"><img alt="Screenshot: Alternatively, if a user would like to discard any changes, they should press the gray Cancel button." loading="lazy" src="images/image52.png"/></div></li>
 </ol>
@@ -1269,7 +1299,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1480,6 +1510,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1507,7 +1545,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1516,7 +1554,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';

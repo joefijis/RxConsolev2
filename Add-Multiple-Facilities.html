@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1166,19 +1196,13 @@ pre code { background: none; border: none; padding: 0; }
 <h1>How to Add Multiple Healthcare Facilities</h1>
 <ol class="steps-list">
 <li style="counter-set: steps 1"><div class="step-content"><p>Click on the <em>Add Multiple Facilities</em> button.</p></div><div class="step-image"><img alt="Screenshot: Click on the Add Multiple Facilities button." loading="lazy" src="images/image207.png"/></div></li>
-<li style="counter-set: steps 2"><div class="step-content"><p>You will be directed to the <em>Upload Facilities</em> screen.</p></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: You will be directed to the Upload Facilities screen." loading="lazy" src="images/image210.png"/></p>
-</div></li>
-<li style="counter-set: steps 3"><div class="step-content"><p>Click on the <em>Standardized Facilities Template</em> link to download a template to populate. The template will download in an Excel workbook format (.xlsx). <br/><br/>The first tab titled <em>Facilities File Template</em> contains columns to enter the same information available when adding a single facility. A table describing each heading is available in the previous subsection.<br/><br/>The second tab titled <em>Field Definitions</em> provides an abbreviated summary of each field, its requirement status, and an example.</p></div><div class="step-image"><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate. (image 1 of 3)" loading="lazy" src="images/image211.png"/><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate. (image 2 of 3)" loading="lazy" src="images/image212.png"/><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate. (image 3 of 3)" loading="lazy" src="images/image213.png"/></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate." loading="lazy" src="images/image214.png"/></p>
-</div></li>
+<li style="counter-set: steps 2"><div class="step-content"><p>You will be directed to the <em>Upload Facilities</em> screen.</p></div><div class="step-wide"><img alt="Screenshot: You will be directed to the Upload Facilities screen." loading="lazy" src="images/image210.png"/></div></li>
+<li style="counter-set: steps 3"><div class="step-content"><p>Click on the <em>Standardized Facilities Template</em> link to download a template to populate. The template will download in an Excel workbook format (.xlsx). <br/><br/>The first tab titled <em>Facilities File Template</em> contains columns to enter the same information available when adding a single facility. A table describing each heading is available in the previous subsection.<br/><br/>The second tab titled <em>Field Definitions</em> provides an abbreviated summary of each field, its requirement status, and an example.</p></div><div class="step-wide"><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate." loading="lazy" src="images/image214.png"/><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate." loading="lazy" src="images/image211.png"/><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate." loading="lazy" src="images/image212.png"/><img alt="Screenshot: Click on the Standardized Facilities Template link to download a template to populate." loading="lazy" src="images/image213.png"/></div></li>
 <li style="counter-set: steps 4"><div class="step-content"><p>Populate the <em>Standardized Facilities Template</em> with each facility occupying a single row.</p></div></li>
 <li style="counter-set: steps 5"><div class="step-content"><p>Press the <em>Click to select file</em> button to choose the populated template to upload into the system.</p></div><div class="step-image"><img alt="Screenshot: Press the Click to select file button to choose the populated template to upload into the system." loading="lazy" src="images/image215.png"/></div></li>
 <li style="counter-set: steps 6"><div class="step-content"><p>If all facilities share a single contact person, you can check the box labeled <em>One contact for all facilities</em> and data fields for that individual person will appear.<br/></p><p>A description of these fields can be found in the table in the previous subsection.</p>
 <div class="note"><strong>Note:</strong> If contact information is included in both the uploaded data file and the UI (via “One contact for all facilities”), the UI entry will override and apply to all created facilities.</div>
-</div><div class="step-image"><img alt="Screenshot: If all facilities share a single contact person, you can check the box labeled One contact for all facilities and data fields for that individual person will…" loading="lazy" src="images/image216.png"/></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: If all facilities share a single contact person, you can check the box labeled One contact for all facilities and data fields for that individual person will…" loading="lazy" src="images/image217.png"/></p>
-</div></li>
+</div><div class="step-image"><img alt="Screenshot: If all facilities share a single contact person, you can check the box labeled One contact for all facilities and data fields for that individual person will…" loading="lazy" src="images/image216.png"/></div><div class="step-wide"><img alt="Screenshot: If all facilities share a single contact person, you can check the box labeled One contact for all facilities and data fields for that individual person will…" loading="lazy" src="images/image217.png"/></div></li>
 <li style="counter-set: steps 7"><div class="step-content"><p>Click the <em>Upload</em> button to import the data populated in the file you selected in step 5.</p></div><div class="step-image"><img alt="Screenshot: Click the Upload button to import the data populated in the file you selected in step 5." loading="lazy" src="images/image218.png"/></div></li>
 <li style="counter-set: steps 8"><div class="step-content"><p>The <em>Cancel</em> button will discard any changes made on this screen and return the user to the previous page.</p></div><div class="step-image"><img alt="Screenshot: The Cancel button will discard any changes made on this screen and return the user to the previous page." loading="lazy" src="images/image219.png"/></div></li>
 </ol>
@@ -1274,7 +1298,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1485,6 +1509,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1512,7 +1544,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1521,7 +1553,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';

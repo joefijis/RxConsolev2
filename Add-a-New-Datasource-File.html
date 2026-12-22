@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1166,27 +1196,17 @@ pre code { background: none; border: none; padding: 0; }
 <h1>Add a New Datasource from File for Provider Validation</h1>
 <ol class="steps-list">
 <li style="counter-set: steps 1"><div class="step-content"><p>Click on the <em>Provider Validation – Datasource</em> button, located on the left-hand side of the screen.</p></div><div class="step-image"><img alt="Screenshot: Click on the Provider Validation – Datasource button, located on the left-hand side of the screen." loading="lazy" src="images/image273.png"/></div></li>
-<li style="counter-set: steps 2"><div class="step-content"><p>You will be on the <em>Datasources</em> screen, which includes a list of uploaded datasources and buttons to upload additional datasources.</p></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: You will be on the Datasources screen, which includes a list of uploaded datasources and buttons to upload additional datasources." loading="lazy" src="images/image274.png"/></p>
-</div></li>
+<li style="counter-set: steps 2"><div class="step-content"><p>You will be on the <em>Datasources</em> screen, which includes a list of uploaded datasources and buttons to upload additional datasources.</p></div><div class="step-wide"><img alt="Screenshot: You will be on the Datasources screen, which includes a list of uploaded datasources and buttons to upload additional datasources." loading="lazy" src="images/image274.png"/></div></li>
 <li style="counter-set: steps 3"><div class="step-content"><p>To add a new file datasource, click on the blue <em>New File Source</em> button.</p></div><div class="step-image"><img alt="Screenshot: To add a new file datasource, click on the blue New File Source button." loading="lazy" src="images/image275.png"/></div></li>
-<li style="counter-set: steps 4"><div class="step-content"><p>You will be on a new screen titled, “<em>Create File Upload Datasource”</em>.</p></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Screenshot: You will be on a new screen titled, “ Create File Upload Datasource” ." loading="lazy" src="images/image276.png"/></p>
-</div></li>
+<li style="counter-set: steps 4"><div class="step-content"><p>You will be on a new screen titled, “<em>Create File Upload Datasource”</em>.</p></div><div class="step-wide"><img alt='Screenshot: You will be on a new screen titled, " Create File Upload Datasource" .' loading="lazy" src="images/image276.png"/></div></li>
 <li style="counter-set: steps 5"><div class="step-content"><p>Enter the name of your datasource into the <em>Datasource Name</em> field.</p></div><div class="step-image"><img alt="Screenshot: Enter the name of your datasource into the Datasource Name field." loading="lazy" src="images/image277.png"/></div></li>
 <li style="counter-set: steps 6"><div class="step-content"><p>To select your datasource for upload, press the blue <em>Select File</em> button.</p></div><div class="step-image"><img alt="Screenshot: To select your datasource for upload, press the blue Select File button." loading="lazy" src="images/image278.png"/></div></li>
-<li style="counter-set: steps 7"><div class="step-content"><p>After uploading your datasource, be sure to check the <em>Field Mapping</em> box to ensure that all of your information imported into the correct columns. In the screenshot below, we can see the first and last name did not import properly.</p></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="After uploading your datasource, be sure to check the Field Mapping box to ensure that all of your information imported into the correct columns." loading="lazy" src="images/image279.png"/></p>
-</div></li>
-<li style="counter-set: steps 8"><div class="step-content"><p>Under the <em>Field Mapping</em> box, you will see a <em>Field Configuration</em> box.<br/><br/>Press the blue <em>Show Raw Data</em> button to verify that your data was uploaded.</p></div><div class="step-image"><img alt="Under the Field Mapping box, you will see a Field Configuration box." loading="lazy" src="images/image280.png"/></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="Under the Field Mapping box, you will see a Field Configuration box." loading="lazy" src="images/image281.png"/></p>
-</div></li>
+<li style="counter-set: steps 7"><div class="step-content"><p>After uploading your datasource, be sure to check the <em>Field Mapping</em> box to ensure that all of your information imported into the correct columns. In the screenshot below, we can see the first and last name did not import properly.</p></div><div class="step-wide"><img alt="After uploading your datasource, be sure to check the Field Mapping box to ensure that all of your information imported into the correct columns." loading="lazy" src="images/image279.png"/></div></li>
+<li style="counter-set: steps 8"><div class="step-content"><p>Under the <em>Field Mapping</em> box, you will see a <em>Field Configuration</em> box.<br/><br/>Press the blue <em>Show Raw Data</em> button to verify that your data was uploaded.</p></div><div class="step-image"><img alt="Under the Field Mapping box, you will see a Field Configuration box." loading="lazy" src="images/image280.png"/></div><div class="step-wide"><img alt="Under the Field Mapping box, you will see a Field Configuration box." loading="lazy" src="images/image281.png"/></div></li>
 <li style="counter-set: steps 9"><div class="step-content"><p>If all expected data is present in the <em>Raw Data</em> box, press the blue <em>Configuration Field</em> button in the white box below the raw data.</p></div><div class="step-image"><img alt="Screenshot: If all expected data is present in the Raw Data box, press the blue Configuration Field button in the white box below the raw data." loading="lazy" src="images/image282.png"/></div></li>
-<li style="counter-set: steps 10"><div class="step-content"><p>The <em>Field Configuration</em> box will populate with dropdowns and toggles to allow you to manually map columns for import.</p></div></li>
-<li class="no-num"><div class="step-content"><p class="figure"><img alt="The Field Configuration box will populate with dropdowns and toggles to allow you to manually map columns for import." loading="lazy" src="images/image283.png"/></p>
-</div></li>
+<li style="counter-set: steps 10"><div class="step-content"><p>The <em>Field Configuration</em> box will populate with dropdowns and toggles to allow you to manually map columns for import.</p></div><div class="step-wide"><img alt="The Field Configuration box will populate with dropdowns and toggles to allow you to manually map columns for import." loading="lazy" src="images/image283.png"/></div></li>
 <li style="counter-set: steps 11"><div class="step-content"><p>To enable a field for mapping, click the associated toggle (blue is enabled, gray is disabled).</p></div><div class="step-image"><img alt="To enable a field for mapping, click the associated toggle (blue is enabled, gray is disabled). (image 1 of 2)" loading="lazy" src="images/image48.png"/><img alt="To enable a field for mapping, click the associated toggle (blue is enabled, gray is disabled). (image 2 of 2)" loading="lazy" src="images/image49.png"/></div></li>
-<li style="counter-set: steps 12"><div class="step-content"><p>Once a box is enabled, the dropdown will turn white and you can select the column from your uploaded file.<br/><br/>Select the appropriate column to map to the enabled box.<br/><br/><strong><em>Note:</em></strong> The <em>Live Data Preview</em> table above should update to reflect your selection.</p></div><div class="step-image"><img alt="Screenshot: Once a box is enabled, the dropdown will turn white and you can select the column from your uploaded file." loading="lazy" src="images/image284.png"/></div></li>
+<li style="counter-set: steps 12"><div class="step-content"><p>Once a box is enabled, the dropdown will turn white and you can select the column from your uploaded file.</p><p>Select the appropriate column to map to the enabled box.</p><div class="note"><strong><em>Note:</em></strong> The <em>Live Data Preview</em> table above should update to reflect your selection.</div></div><div class="step-image"><img alt="Screenshot: Once a box is enabled, the dropdown will turn white and you can select the column from your uploaded file." loading="lazy" src="images/image284.png"/></div></li>
 <li style="counter-set: steps 13"><div class="step-content"><p>To revert to the default field configurations, press the gray <em>Reset All</em> button.</p></div><div class="step-image"><img alt="Screenshot: To revert to the default field configurations, press the gray Reset All button." loading="lazy" src="images/image285.png"/></div></li>
 <li style="counter-set: steps 14"><div class="step-content"><p>Once you are happy with the results of the uploaded data and field mapping, press the blue <em>Upload &amp; Process</em> button.</p></div><div class="step-image"><img alt="Once you are happy with the results of the uploaded data and field mapping, press the blue Upload &amp; Process button." loading="lazy" src="images/image286.png"/></div></li>
 <li style="counter-set: steps 15"><div class="step-content"><p>If the upload was successful, you will get a green notification in the upper right-hand corner of the window.</p></div><div class="step-image"><img alt="Screenshot: If the upload was successful, you will get a green notification in the upper right-hand corner of the window." loading="lazy" src="images/image287.png"/></div></li>
@@ -1283,7 +1303,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1494,6 +1514,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1521,7 +1549,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1530,7 +1558,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';

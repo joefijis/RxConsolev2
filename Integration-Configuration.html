@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1275,7 +1305,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1486,6 +1516,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1513,7 +1551,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1522,7 +1560,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';

@@ -906,6 +906,36 @@ pre code { background: none; border: none; padding: 0; }
         [data-theme="dark"] .contact-btn { background: #1f6feb; }
         [data-theme="dark"] .contact-btn:hover { background: #2f6fd6; }
 
+        /* ---- review fixes (Dec 2026) ---- */
+        ol.steps-list > li { flex-wrap: wrap; }
+        ol.steps-list > li:has(> .step-image) { align-items: center; }
+        ol.steps-list > li.plain { background: transparent; border-left: none; padding-left: 0; padding-right: 0; }
+        ol.steps-list > li.plain::before { display: none; }
+        ol.steps-list > li .step-content > .note:only-child { margin: 0; }
+        ol.steps-list > li .step-content > .note { margin: 10px 0 0; }
+        ol.steps-list > li .step-content > .note:first-child { margin-top: 0; }
+        ol.steps-list .step-wide { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; padding-left: 42px; }
+        ol.steps-list .step-wide img { max-width: 100%; max-height: 520px; width: auto; height: auto; align-self: flex-start; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-color); margin: 0; }
+        @media (max-width: 720px) { ol.steps-list .step-wide { padding-left: 0; } }
+        td > :first-child { margin-top: 0; }
+        td > :last-child { margin-bottom: 0; }
+        td ul, td ol { margin: 6px 0; padding-left: 20px; }
+        td li { margin-bottom: 2px; }
+        td.section-row { text-align: center; font-weight: 600; background-color: #eef4fd !important; }
+        [data-theme="dark"] td.section-row { background-color: #16233a !important; }
+        .color-tile { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); vertical-align: middle; }
+        td.no-access { color: #c9372c; font-weight: 600; }
+        [data-theme="dark"] td.no-access { color: #ff8b84; }
+        p.check-item { display: flex; gap: 10px; align-items: baseline; }
+        p.check-item .check-box { flex-shrink: 0; }
+        p.image-button-wrap { margin: 16px 0; }
+        a.image-button { display: inline-block; border-radius: 8px; }
+        a.image-button img { display: block; max-width: 320px; cursor: pointer !important; border: none; }
+        a.image-button:hover img { filter: brightness(1.08); }
+        .label-link { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+        .label-link .figure img { margin: 0; }
+        .label-link p { margin: 0; }
+
     </style>
     <script src="search-index.js"></script>
 </head>
@@ -1164,6 +1194,28 @@ pre code { background: none; border: none; padding: 0; }
         <main id="main-content" tabindex="-1">
 <div class="breadcrumbs"><a href="index.html">Home</a> <span class="crumb-sep">›</span> <span>Introduction</span></div>
 <h1>Introduction</h1>
+
+<h2>How to Use This Guide</h2>
+<p>The guide is organized as a series of short, task-focused pages. The chapters on the left mirror the structure of the RxConsole itself, so you can find a topic the same way you would find it in the application.</p>
+<h3>Navigating the Guide</h3>
+<ul>
+<li><strong>Sidebar table of contents</strong>: The left-hand sidebar lists every chapter and page in the guide, numbered to match the Word and PDF versions. Select a chapter heading to expand or collapse its pages, and select a page title to go directly to it.</li>
+<li><strong>Breadcrumbs</strong>: The trail at the top of every page (for example, <em>Home › Introduction</em>) shows where you are in the guide. Select any breadcrumb link to go back up to that level.</li>
+<li><strong>Previous and Next buttons</strong>: The <em>Previous</em> and <em>Next</em> buttons at the bottom of each page let you read the guide straight through in order, like a book.</li>
+<li><strong>Show or hide the sidebar</strong>: Select the menu icon at the top-left of the page to hide the sidebar and give yourself more reading room. The guide remembers your choice as you move between pages.</li>
+<li><strong>Other guides</strong>: The <em>Guides</em> menu at the top of the page switches between this guide and the SRS Installation Guides for PDMPs and HCEs.</li>
+<li><strong>PDF version</strong>: The <em>Download PDF</em> button at the top of the sidebar opens the PDF version of this guide.</li>
+</ul>
+<h3>Searching the Guide</h3>
+<p>The search box at the top of the sidebar searches the entire guide, not just page titles. Start typing and a list of matching pages will appear, with a short preview that highlights your search term. Select any result to go to that page.</p>
+<div class="note"><strong>Tip:</strong> Press the <code>/</code> key from anywhere in the guide to jump to the search box. Press <code>Esc</code> to close the results.</div>
+<h3>Step-by-Step Instructions</h3>
+<p>Most pages are written as numbered step-by-step procedures, with a screenshot beside each step showing what you should see in the RxConsole. Names of buttons, menus, and fields in the application appear in <em>italics</em> so they are easy to pick out.</p>
+<p>Select any screenshot to enlarge it. Select the screenshot again, select the × in the upper-right corner, or press <code>Esc</code> to return to the page.</p>
+<h3>Light and Dark Mode</h3>
+<p>The guide supports light and dark color themes. Use the <em>Light</em> / <em>Dark</em> toggle in the upper-right corner of the page to switch between them. Your preference is remembered the next time you open the guide.</p>
+<h3>Getting Help</h3>
+<p>If you cannot find an answer in this guide, see <a href="Contact-the-RxCheck-Team.html"><em>Contact the RxCheck Team</em></a>, or select the <em>Contact Us</em> button in the upper-right corner of any page.</p>
 <div class="doc-footer-nav">
   <a class="nav-btn nav-btn-next" href="Purpose-of-the-User-Guide.html"><span class="nav-btn-content"><span class="nav-btn-label">Next</span><span class="nav-btn-title">Purpose of the RxConsole Administrator Guide</span></span> <span class="nav-btn-arrow">→</span></a>
 </div>
@@ -1255,7 +1307,7 @@ pre code { background: none; border: none; padding: 0; }
              if (firstFolder) toggleFolder(firstFolder);
         }
 
-        const contentImages = document.querySelectorAll('#main-content img');
+        const contentImages = document.querySelectorAll('#main-content img:not(a img)');
         contentImages.forEach(img => {
             img.addEventListener('click', function() {
                 openImageModal(this.src);
@@ -1466,6 +1518,14 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* remember whether the sidebar is hidden */
+        try { if (localStorage.getItem('sidebar') === 'hidden' && window.innerWidth > 768) document.body.classList.add('sidebar-collapsed'); } catch (e) {}
+        var mt = document.getElementById('menu-toggle');
+        if (mt) mt.addEventListener('click', function () {
+            try { localStorage.setItem('sidebar', document.body.classList.contains('sidebar-collapsed') ? 'hidden' : 'shown'); } catch (e) {}
+            mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+        });
+        if (mt) mt.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
         /* sidebar folders: keyboard + screen reader state */
         function sync(f) { f.setAttribute('aria-expanded', f.classList.contains('active') ? 'true' : 'false'); }
         var folders = document.querySelectorAll('.folder');
@@ -1493,7 +1553,7 @@ pre code { background: none; border: none; padding: 0; }
         /* screenshots: open with keyboard, focus handling in the enlarged view */
         var modal = document.getElementById('imageModal'), big = document.getElementById('expandedImage');
         var closeBtn = modal && modal.querySelector('.img-modal-close'), lastImg = null;
-        document.querySelectorAll('#main-content img').forEach(function (img) {
+        document.querySelectorAll('#main-content img:not(a img)').forEach(function (img) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', (img.getAttribute('alt') || 'Screenshot') + ' (enlarge)');
@@ -1502,7 +1562,7 @@ pre code { background: none; border: none; padding: 0; }
             });
         });
         document.addEventListener('click', function (e) {
-            if (e.target.matches && e.target.matches('#main-content img')) lastImg = e.target;
+            if (e.target.matches && e.target.matches('#main-content img:not(a img)')) lastImg = e.target;
         }, true);
         window.openImageModal = function (src) {
             modal.style.display = 'block';
