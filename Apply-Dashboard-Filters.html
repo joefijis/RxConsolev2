@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+    <script>(function () { try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply Filters to the RxCheck Dashboard · RxConsole User Guide</title>
@@ -968,7 +969,7 @@ pre code { background: none; border: none; padding: 0; }
         <label class="theme-toggle-wrap" title="Toggle dark mode">
             <span class="theme-toggle-icon" id="theme-icon"></span>
             <span class="theme-toggle-label" id="theme-label">Light</span>
-            <input type="checkbox" id="theme-toggle-input" aria-label="Dark mode" onchange="toggleTheme()">
+            <input type="checkbox" id="theme-toggle-input" autocomplete="off" aria-label="Dark mode" onchange="toggleTheme()">
             <span class="theme-toggle-track"></span>
         </label>
     </div>
@@ -1520,6 +1521,28 @@ pre code { background: none; border: none; padding: 0; }
 
 <script>
     (function () {
+        /* theme: flip from what is on screen, and re-sync when a page is shown again (Back/Forward, other tabs) */
+        window.toggleTheme = function () {
+            var nt = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', nt); } catch (e) {}
+            applyTheme(nt);
+        };
+        function syncTheme() {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            applyTheme(t);
+        }
+        window.addEventListener('pageshow', function () {
+            syncTheme();
+            try {
+                var hid = localStorage.getItem('sidebar') === 'hidden';
+                document.body.classList.toggle('sidebar-collapsed', hid);
+                var m = document.getElementById('menu-toggle');
+                if (m) m.setAttribute('aria-expanded', hid ? 'false' : 'true');
+            } catch (e) {}
+        });
+        window.addEventListener('storage', function (e) { if (e.key === 'theme') syncTheme(); });
         /* remember whether the sidebar is hidden */
         try { if (localStorage.getItem('sidebar') === 'hidden') document.body.classList.add('sidebar-collapsed'); } catch (e) {}
         var mt = document.getElementById('menu-toggle');
